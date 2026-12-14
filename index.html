@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EZ2 Result Today December 13, 2026 (Sunday) | 2PM 5PM 9PM PCSO 2D Lotto</title><meta name="description" content="EZ2 result today December 13, 2026 (Sunday): official PCSO 2D Lotto winning numbers for the 2PM, 5PM and 9PM draws, updated daily.">
+<title>EZ2 Result Today December 14, 2026 (Monday) | 2PM 5PM 9PM PCSO 2D Lotto</title><meta name="description" content="EZ2 result today December 14, 2026 (Monday): official PCSO 2D Lotto winning numbers for the 2PM, 5PM and 9PM draws, updated daily.">
 <link rel="canonical" href="https://ez2result.org/"><style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fffdf4;color:#1c2b36;line-height:1.65}
 .topbar{background:#063f2e;color:#e8f3ec;padding:8px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px}
@@ -51,9 +51,28 @@ footer a{color:#e3b02c}.note{font-size:14px;color:#5d6d7a}
 <main><div class="hero"><div class="eyebrow">● Live PCSO 2D Lotto Results</div>
 <h1>EZ2 Result <em>Today</em></h1>
 <p class="sub">Official EZ2 winning numbers for the 2PM, 5PM and 9PM draws, verified and published after every draw, Philippine time.</p></div>
-<div class="ticket"><div class="eyebrow">Winning Numbers</div><div class="date">December 13, 2026 (Sunday)</div>
-<div class="draws"><div class="draw"><div class="time">2:00 PM Draw</div><div><span class="pill">Published</span></div><div class="balls"><div class="ball">10</div><div class="ball">12</div></div><p class="note">Straight prize PHP 4,000</p></div><div class="draw"><div class="time">5:00 PM Draw</div><div><span class="pill">Published</span></div><div class="balls"><div class="ball">01</div><div class="ball">31</div></div><p class="note">Straight prize PHP 4,000</p></div><div class="draw"><div class="time">9:00 PM Draw</div><div><span class="pill">Published</span></div><div class="balls"><div class="ball">03</div><div class="ball">07</div></div><p class="note">Straight prize PHP 4,000</p></div></div>
-<div class="verified">✓ Verified against official PCSO draw announcements</div></div>
+<div class="ticket"><div class="eyebrow">Winning Numbers</div><div class="date">December 14, 2026 (Monday)</div>
+<div class="draws"><div class="draw"><div class="time">2:00 PM Draw</div><div><span class="pill">Published</span></div><div class="balls"><div class="ball">11</div><div class="ball">01</div></div><p class="note">Straight prize PHP 4,000</p></div><div class="draw"><div class="time">5:00 PM Draw</div><div><span class="pill">Scheduled</span></div><div class="pending">Result pending</div><p class="note">Straight prize PHP 4,000</p></div><div class="draw"><div class="time">9:00 PM Draw</div><div><span class="pill">Scheduled</span></div><div class="pending">Result pending</div><p class="note">Straight prize PHP 4,000</p></div></div>
+<div class="verified" id="verified">✓ Verified against official PCSO draw announcements</div></div>
+<script>
+// Permanent auto-update: fetch latest verified PCSO results (CORS-open JSON), refresh ticket for today (PH date).
+(async()=>{try{
+const r=await fetch('https://bolahan.com/api/latest.json');const d=await r.json();
+const today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Manila'});
+const ez=d.results.filter(x=>x.game_id==='ez2'||/EZ2/.test(x.game));
+const draws=document.querySelectorAll('.ticket .draw');
+const times=['14:00','17:00','21:00'];
+document.querySelector('.ticket .date').textContent=new Date().toLocaleDateString('en-PH',{timeZone:'Asia/Manila',weekday:'long',year:'numeric',month:'long',day:'numeric'});
+times.forEach((t,i)=>{const hit=ez.find(x=>x.date===today&&x.draw_time===t);const card=draws[i];if(!card)return;
+const pill=card.querySelector('.pill');let balls=card.querySelector('.balls');let pend=card.querySelector('.pending');
+if(hit){pill.textContent='Published';
+const html='<div class="balls"><div class="ball">'+String(hit.numbers[0]).padStart(2,'0')+'</div><div class="ball">'+String(hit.numbers[1]).padStart(2,'0')+'</div></div>';
+if(balls)balls.outerHTML=html;else if(pend)pend.outerHTML=html;}
+else{pill.textContent='Scheduled';
+const html='<div class="pending">Result pending</div>';
+if(balls)balls.outerHTML=html;}});
+}catch(e){}})();
+</script>
 <div class="countdown"><div class="eyebrow" style="color:#e3b02c">Next Draw Countdown</div>
 <div class="timer" id="cd">--:--:--</div><p id="cdlabel">Philippine Time</p></div>
 <script>
@@ -66,7 +85,7 @@ document.getElementById('cd').textContent=hh+':'+mm+':'+ss;
 document.getElementById('cdlabel').textContent='until the '+next.toLocaleTimeString('en-PH',{hour:'numeric',minute:'2-digit'})+' draw (Philippine Time)';}
 tick();setInterval(tick,1000);
 </script>
-<section><div class="eyebrow">Latest Published</div><h2>Recent EZ2 Results</h2><table><tr><th>Date</th><th>2PM</th><th>5PM</th><th>9PM</th></tr><tr><td>December 13, 2026 (Sunday)</td><td><div class="balls"><div class="ball small">10</div><div class="ball small">12</div></div></td><td><div class="balls"><div class="ball small">01</div><div class="ball small">31</div></div></td><td><div class="balls"><div class="ball small">03</div><div class="ball small">07</div></div></td></tr><tr><td>December 12, 2026 (Saturday)</td><td><div class="balls"><div class="ball small">27</div><div class="ball small">07</div></div></td><td><div class="balls"><div class="ball small">10</div><div class="ball small">27</div></div></td><td><div class="balls"><div class="ball small">03</div><div class="ball small">28</div></div></td></tr><tr><td>December 11, 2026 (Friday)</td><td><div class="balls"><div class="ball small">25</div><div class="ball small">11</div></div></td><td><div class="balls"><div class="ball small">31</div><div class="ball small">17</div></div></td><td><div class="balls"><div class="ball small">03</div><div class="ball small">08</div></div></td></tr></table>
+<section><div class="eyebrow">Latest Published</div><h2>Recent EZ2 Results</h2><table><tr><th>Date</th><th>2PM</th><th>5PM</th><th>9PM</th></tr><tr><td>December 14, 2026 (Monday)</td><td><div class="balls"><div class="ball small">11</div><div class="ball small">01</div></div></td><td>—</td><td>—</td></tr><tr><td>December 13, 2026 (Sunday)</td><td><div class="balls"><div class="ball small">10</div><div class="ball small">12</div></div></td><td><div class="balls"><div class="ball small">01</div><div class="ball small">31</div></div></td><td><div class="balls"><div class="ball small">03</div><div class="ball small">07</div></div></td></tr><tr><td>December 12, 2026 (Saturday)</td><td><div class="balls"><div class="ball small">27</div><div class="ball small">07</div></div></td><td><div class="balls"><div class="ball small">10</div><div class="ball small">27</div></div></td><td><div class="balls"><div class="ball small">03</div><div class="ball small">28</div></div></td></tr><tr><td>December 11, 2026 (Friday)</td><td><div class="balls"><div class="ball small">25</div><div class="ball small">11</div></div></td><td><div class="balls"><div class="ball small">31</div><div class="ball small">17</div></div></td><td><div class="balls"><div class="ball small">03</div><div class="ball small">08</div></div></td></tr></table>
 <p class="note">Full archive on the <a href="/ez2-result-history/">EZ2 result history</a> page.</p></section>
 <section><div class="eyebrow">Free Tools</div><h2>Ticket Checker &amp; Lucky Numbers</h2>
 <div class="tools">
@@ -78,7 +97,7 @@ tick();setInterval(tick,1000);
 <div class="tool"><h3>How EZ2 Works</h3><p>Pick two numbers from 1 to 31. Straight win pays <strong>PHP 4,000</strong>.</p><p><a href="/how-to-play-ez2/">Read the full guide →</a></p></div>
 </div>
 <script>
-const recent=[{"2pm": [10, 12], "5pm": [1, 31], "9pm": [3, 7]}, {"2pm": [27, 7], "5pm": [10, 27], "9pm": [3, 28]}, {"2pm": [25, 11], "5pm": [31, 17], "9pm": [3, 8]}];
+const recent=[{"2pm": [11, 1]}, {"2pm": [10, 12], "5pm": [1, 31], "9pm": [3, 7]}, {"2pm": [27, 7], "5pm": [10, 27], "9pm": [3, 28]}, {"2pm": [25, 11], "5pm": [31, 17], "9pm": [3, 8]}];
 function checkTicket(){const a=+document.getElementById('n1').value,b=+document.getElementById('n2').value;let hits=[];
 recent.forEach((day,i)=>{for(const t in day){const p=day[t];if(p&&p[0]===a&&p[1]===b)hits.push('straight hit, day '+(i+1)+' '+t);else if(p&&p[0]===b&&p[1]===a)hits.push('rambolito hit, day '+(i+1)+' '+t)}});
 document.getElementById('checkresult').textContent=hits.length?('🎉 '+hits.join('; ')):'No hit in the latest published draws. Good luck on the next draw!';}

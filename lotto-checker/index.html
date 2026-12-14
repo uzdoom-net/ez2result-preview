@@ -54,7 +54,7 @@ footer a{color:#e3b02c}.note{font-size:14px;color:#5d6d7a}
 <input id="n1" type="number" min="1" max="31" placeholder="01"> <input id="n2" type="number" min="1" max="31" placeholder="31">
 <p><button onclick="checkTicket()">Check Ticket</button></p><p id="checkresult" class="note"></p>
 <script>
-const recent=[{"2pm": [10, 12], "5pm": [1, 31], "9pm": [3, 7]}, {"2pm": [27, 7], "5pm": [10, 27], "9pm": [3, 28]}, {"2pm": [25, 11], "5pm": [31, 17], "9pm": [3, 8]}];
+const recent=[{"2pm": [11, 1]}, {"2pm": [10, 12], "5pm": [1, 31], "9pm": [3, 7]}, {"2pm": [27, 7], "5pm": [10, 27], "9pm": [3, 28]}, {"2pm": [25, 11], "5pm": [31, 17], "9pm": [3, 8]}];
 function checkTicket(){const a=+document.getElementById('n1').value,b=+document.getElementById('n2').value;let hits=[];
 recent.forEach((day,i)=>{for(const t in day){const p=day[t];if(p&&p[0]===a&&p[1]===b)hits.push('straight hit, day '+(i+1)+' '+t);else if(p&&p[0]===b&&p[1]===a)hits.push('rambolito hit, day '+(i+1)+' '+t)}});
 document.getElementById('checkresult').textContent=hits.length?('🎉 '+hits.join('; ')):'No hit in the latest published draws.';}
