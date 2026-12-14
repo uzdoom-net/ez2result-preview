@@ -52,7 +52,7 @@ footer a{color:#e3b02c}.note{font-size:14px;color:#5d6d7a}
 <script>setInterval(()=>{document.getElementById('phclock').textContent=new Date().toLocaleTimeString('en-PH',{timeZone:'Asia/Manila'})},1000)</script>
 <main><div class="hero"><div class="eyebrow">PCSO 3D Lotto</div><h1>Swertres Result Today <em>5PM</em></h1><p class="sub">The 5PM Swertres winning numbers, updated daily after the draw.</p></div>
 <section><div class="eyebrow">Latest 5PM Results</div><h2>Swertres 5PM Winning Numbers</h2>
-<table><tr><th>Date</th><th>Winning Combination</th><th>Straight Prize</th></tr><tr><td>December 14, 2026</td><td>—</td><td>PHP 4,500</td></tr><tr><td>December 13, 2026</td><td>4-0-1</td><td>PHP 4,500</td></tr><tr><td>December 12, 2026</td><td>3-3-5</td><td>PHP 4,500</td></tr></table>
+<table data-live="swertres-5pm"><tr><th>Date</th><th>Winning Combination</th><th>Straight Prize</th></tr><tr><td>December 14, 2026</td><td>9-4-8</td><td>PHP 4,500</td></tr><tr><td>December 13, 2026</td><td>4-0-1</td><td>PHP 4,500</td></tr><tr><td>December 12, 2026</td><td>3-3-5</td><td>PHP 4,500</td></tr></table>
 <p class="note">All draws: <a href="/swertres-result-today/">Swertres result today</a> · <a href="/swertres-result-history/">history</a>.</p></section><section><div class="eyebrow">Guide</div><h2>About Swertres (3D Lotto)</h2>
 <p>Swertres is the PCSO three-digit game, also called 3D Lotto. You pick three numbers from 0 to 9 and choose a draw — 2:00 PM, 5:00 PM or 9:00 PM Philippine time, every day. A straight (exact order) win pays a fixed PHP 4,500 for a PHP 10 bet, while rambolito pays PHP 1,500 when all three digits are different, or PHP 750 when two digits repeat.</p>
 <p>Swertres is the most-searched lotto game in the Philippines, and its three daily draws mean the result pages here are updated all day long. If you also play the two-digit game, the <a href="/">EZ2 result today</a> page follows the same schedule, so you can check both games in one visit. Keep your ticket, and always confirm winning numbers with PCSO before claiming.</p></section></main>
@@ -71,4 +71,34 @@ footer a{color:#e3b02c}.note{font-size:14px;color:#5d6d7a}
 <div style="max-width:1080px;margin:26px auto 0;border-top:1px solid rgba(255,255,255,.18);padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
 <span>© 2026 EZ2Result.org</span><span>Not affiliated with PCSO · Verify at <a href="https://www.pcso.gov.ph" rel="nofollow">pcso.gov.ph</a></span><span>18+ · Play responsibly</span></div>
 <style>@media(max-width:760px){.footgrid{grid-template-columns:1fr!important}}</style></footer>
-</body></html>
+<script>
+(async()=>{try{
+const r=await fetch('https://raw.githubusercontent.com/uzdoom-net/ez2result-preview/main/data.json?t='+Math.floor(Date.now()/60000));
+const d=await r.json();
+const ball=n=>'<div class="ball small">'+String(n).padStart(2,'0')+'</div>';
+const ezCell=p=>p?'<td><div class="balls">'+ball(p[0])+ball(p[1])+'</div></td>':'<td>—</td>';
+const head='<tr><th>Date</th><th>2PM</th><th>5PM</th><th>9PM</th></tr>';
+document.querySelectorAll('table[data-live]').forEach(tb=>{
+ const kind=tb.dataset.live, limit=+tb.dataset.limit||0;
+ const slice=a=>limit?a.slice(0,limit):a;
+ if(kind==='ez2'){tb.innerHTML=head+slice(d.ez2).map(x=>'<tr><td>'+x.label+'</td>'+ezCell(x.draws['2pm'])+ezCell(x.draws['5pm'])+ezCell(x.draws['9pm'])+'</tr>').join('');}
+ else if(kind==='swertres'||kind==='swertres-yesterday'){
+  const days=kind==='swertres-yesterday'?d.swertres.slice(1,2):slice(d.swertres);
+  tb.innerHTML=head+days.map(x=>'<tr><td>'+x.label+'</td><td>'+(x.draws['2pm']||'—')+'</td><td>'+(x.draws['5pm']||'—')+'</td><td>'+(x.draws['9pm']||'—')+'</td></tr>').join('');
+  if(kind==='swertres-yesterday'&&days[0]){const s=document.querySelector('.hero .sub');if(s)s.textContent='Winning numbers for '+days[0].label+'.';
+   const h=document.querySelector('section h2');if(h)h.textContent=days[0].label;}}
+ else if(kind.startsWith('ez2-')){const t=kind.slice(4);
+  tb.innerHTML='<tr><th>Date</th><th>Winning Combination</th><th>Straight Prize</th></tr>'+slice(d.ez2).map(x=>{const p=x.draws[t];
+   return '<tr><td>'+x.label+'</td><td>'+(p?'<div class="balls">'+ball(p[0])+ball(p[1])+'</div>':'Pending')+'</td><td>PHP 4,000</td></tr>'}).join('');}
+ else if(kind.startsWith('swertres-')){const t=kind.slice(9);
+  tb.innerHTML='<tr><th>Date</th><th>Winning Combination</th><th>Straight Prize</th></tr>'+slice(d.swertres).map(x=>
+   '<tr><td>'+x.label+'</td><td>'+(x.draws[t]||'—')+'</td><td>PHP 4,500</td></tr>').join('');}
+});
+if(location.pathname==='/ez2-result-yesterday/'&&d.ez2[1]){const y=d.ez2[1];
+ const s=document.querySelector('.hero .sub');if(s)s.textContent=y.label+' — PCSO 2D Lotto winning numbers.';
+ document.querySelectorAll('.hero .draw').forEach((card,i)=>{const t=['2pm','5pm','9pm'][i],p=y.draws[t];
+  const pill=card.querySelector('.pill');if(pill)pill.textContent=p?'Published':'Scheduled';
+  const old=card.querySelector('.balls,.pending');
+  if(old)old.outerHTML=p?'<div class="balls"><div class="ball">'+String(p[0]).padStart(2,'0')+'</div><div class="ball">'+String(p[1]).padStart(2,'0')+'</div></div>':'<div class="pending">Result pending</div>';});}
+}catch(e){}})();
+</script></body></html>
