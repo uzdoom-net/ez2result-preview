@@ -1,4 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="keywords" content="ez2 result today, ez2 result, 2d lotto result today, ez2 result yesterday, ez2 result history, swertres result today, stl result today, lotto result today, pcso lotto results">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lotto Checker | Check Your EZ2 Numbers</title><meta name="description" content="Free lotto checker: test your EZ2 numbers against the latest 2PM, 5PM and 9PM winning combinations.">
 <link rel="canonical" href="https://ez2result.org/lotto-checker/"><style>
@@ -54,7 +56,7 @@ footer a{color:#e3b02c}.note{font-size:14px;color:#5d6d7a}
 <input id="n1" type="number" min="1" max="31" placeholder="01"> <input id="n2" type="number" min="1" max="31" placeholder="31">
 <p><button onclick="checkTicket()">Check Ticket</button></p><p id="checkresult" class="note"></p>
 <script>
-const recent=[{"2pm": [11, 1]}, {"2pm": [10, 12], "5pm": [1, 31], "9pm": [3, 7]}, {"2pm": [27, 7], "5pm": [10, 27], "9pm": [3, 28]}, {"2pm": [25, 11], "5pm": [31, 17], "9pm": [3, 8]}];
+const recent=[{"2pm": [11, 1], "5pm": [31, 12]}, {"2pm": [10, 12], "5pm": [1, 31], "9pm": [3, 7]}, {"2pm": [27, 7], "5pm": [10, 27], "9pm": [3, 28]}, {"2pm": [25, 11], "5pm": [31, 17], "9pm": [3, 8]}];
 function checkTicket(){const a=+document.getElementById('n1').value,b=+document.getElementById('n2').value;let hits=[];
 recent.forEach((day,i)=>{for(const t in day){const p=day[t];if(p&&p[0]===a&&p[1]===b)hits.push('straight hit, day '+(i+1)+' '+t);else if(p&&p[0]===b&&p[1]===a)hits.push('rambolito hit, day '+(i+1)+' '+t)}});
 document.getElementById('checkresult').textContent=hits.length?('🎉 '+hits.join('; ')):'No hit in the latest published draws.';}
