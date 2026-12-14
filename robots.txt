@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ez2result.org/sitemap.xml
